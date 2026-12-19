@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Jellyfish ornament, lit</title>
-<meta name="claude:search" content="An animated render of a small jellyfish-bell shaped PCB ornament glowing on a Christmas tree at night, lit by six side-view RGB LEDs around its rim on a clear transparent board. You can switch lighting effects, pick a colour, and change LED brightness and room light. It looks like a glowing night-light preview or product render.">
+<meta name="claude:search" content="An animated render of a small jellyfish-bell shaped PCB ornament glowing on a Christmas tree at night, lit by eight side-view RGB LEDs around its rim on a clear transparent board. You can switch lighting effects, pick a colour, and change LED brightness and room light. It looks like a glowing night-light preview or product render.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Figtree:wght@400;600;700&display=swap" rel="stylesheet">
 <style>
@@ -33,26 +33,46 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
 .row{display:flex;gap:8px;margin-top:14px}.row button{flex:1}
 .notes{margin-top:22px;display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px;color:var(--mute);font-size:15px}
 .notes b{color:var(--ink);display:block;margin-bottom:2px}
+.about{margin-top:22px}
+.about summary{cursor:pointer;color:var(--mute);font-size:15px;padding:6px 0}
+.about summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.about .notes{margin-top:8px}
+/* landscape screens: sim fills the height on the left, controls sit beside it */
+@media (min-width:960px) and (min-aspect-ratio:4/3){
+  main{--pad:14px;--sim:min(calc(100vh - 2*var(--pad) - 2px), 62vw);max-width:none;padding:var(--pad);display:grid;
+    grid-template-columns:var(--sim) minmax(0,680px);grid-template-rows:repeat(3,auto) 1fr;column-gap:20px;row-gap:8px;justify-content:center;align-items:start}
+  .stage{display:contents}
+  .view{grid-column:1;grid-row:1/-1;position:sticky;top:var(--pad)}
+  h1,.leds,.ctl,.about{grid-column:2}
+  h1{font-size:clamp(24px,4vh,40px);margin:0}
+  .leds{justify-content:flex-start;gap:4px 12px;padding:0}
+  .ctl{grid-template-columns:1fr 1fr;gap:clamp(8px,1.8vh,20px) 20px;padding:clamp(10px,1.6vh,18px) 16px}
+  .ctl h2{font-size:16px;margin:0 0 6px}
+  .ctl button,.ctl input[type=color]{min-height:clamp(34px,4.6vh,44px);height:auto}
+  .ctl input[type=color]{height:clamp(34px,4.6vh,44px)}
+  .ctl label{margin-top:clamp(4px,1vh,12px)}
+  .ctl label:first-child{margin-top:0}
+  .ctl input[type=range]{height:clamp(22px,3.2vh,32px)}
+  .ctl .row{margin-top:8px}
+  .about{margin-top:0}
+}
 </style>
 </head>
 <body>
 <main>
 <h1>Jellyfish ornament, lit</h1>
-<p class="sub">Six SK6812D-EC3210R side-view LEDs on a clear transparent board. Tentacle outline version, shown hanging on a Christmas tree for scale. The parts and tracks come from the latest KiCad autosave of JellyfishOrnament, and the light is an approximate simulation.</p>
 <div class="stage">
   <div class="view">
     <canvas id="cv" aria-label="Lit jellyfish PCB ornament hanging on a Christmas tree"></canvas>
-    <div class="leds" id="leds"></div>
   </div>
+  <div class="leds" id="leds"></div>
   <div class="ctl">
     <div><h2>Effect</h2><div class="fx" id="fx"></div></div>
     <div>
-      <label for="col">Colour (solid and breathe)</label>
+      <label for="col">Colour (solid and breathe effects)</label>
       <input type="color" id="col" value="#38c8ff">
       <label for="bri">LED brightness</label>
       <input type="range" id="bri" min="0.05" max="1" step="0.01" value="0.65">
-    </div>
-    <div>
       <label for="amb">Room light</label>
       <input type="range" id="amb" min="0" max="1" step="0.01" value="0.15">
       <label for="spd">Speed</label>
@@ -62,20 +82,26 @@ input[type=color]{width:100%;height:44px;border:1px solid var(--line);border-rad
       <h2>Board</h2>
       <div class="fx" id="fin"><button data-fin="clear" aria-pressed="true">Clear</button><button data-fin="frosted" aria-pressed="false">Frosted</button></div>
       <div class="row"><button id="play" aria-pressed="false">Pause</button><button id="tree" aria-pressed="true">Tree lights</button></div>
-      <h2 style="margin-top:14px">Centre arm</h2>
+    </div>
+    <div>
+      <h2>Centre arm</h2>
       <div class="row" style="margin-top:0"><button id="arm" aria-pressed="true">Arm LEDs: on</button></div>
-      <label for="grad">Gradient: even → dims toward the tip</label>
-      <input type="range" id="grad" min="0" max="0.8" step="0.01" value="0.4">
+      <label for="grad">Extra dimming toward the tip</label>
+      <input type="range" id="grad" min="0" max="0.8" step="0.01" value="0">
     </div>
   </div>
 </div>
+<details class="about"><summary>About this preview</summary>
 <div class="notes">
+  <div><b>What it shows</b>Eight SK6812D-EC3210R side-view LEDs on a clear transparent board. Tentacle outline version, shown hanging on a Christmas tree for scale. The parts and tracks come from the latest KiCad autosave of JellyfishOrnament, and the light is an approximate simulation.</div>
   <div><b>LED direction</b>The six rim LEDs face outward, toward the nearest edge. U11 and U12 at the bottom of the bell face up into it. The five top-facing LEDs on the centre arm shine toward the viewer.</div>
   <div><b>Clear board</b>Bare substrate is see-through and carries LED light to its polished edges (switch to Frosted for a hazier look). Copper tracks, the QFN, SOTs, passives and the USB-C shell block it, so they show as dark shapes.</div>
-  <div><b>Centre-arm gradient</b>The arm LEDs follow the chosen effect, each one dimmer than the one above it. At the default, brightness steps 100, 60, 36, 22 and 13% from the bell to the tip.</div>
+  <div><b>Centre-arm gradient</b>U13 to U15 are equally bright, U16 is trimmed to about 55% of their light, and U17 gives about 10%, as measured on the real board at full brightness. The slider adds extra dimming toward the tip.</div>
   <div><b>Hanging</b>The board has no hanging hole, so it is shown hanging from its USB-C cable. The tree, string lights and baubles are illustration only.</div>
+  <div><b>Brightness</b>Glow strength is matched by eye to a photo of the real board.</div>
   <div><b>Not modelled</b>Exact JLC substrate haze, LED binning and the brightness curve at a given PWM value. Treat this as a look and feel preview, not photometry.</div>
 </div>
+</details>
 </main>
 <script>
 {
@@ -105,8 +131,12 @@ const EXTRA = {none:[], centre:[CENTER], two:DIAG};
 let extra = [];
 let leds = BASE;
 const TOPS = (A.tops||[]).map((t,k)=>({...t, ref:'Arm '+(k+1), px:(t.x-A.x0)*mm, py:(t.y-A.y0)*mm}));
+// Matched by eye to a photo of the real board: the LEDs blow out to white and flood the board with colour.
+const GAIN = 2.4;
+// Arm LEDs' relative light at full brightness, U13..U17 (firmware/led_test/cal/README.md), gamma-encoded for the canvas.
+const ARM = [1,1,1,.55,.10].map(v=>Math.pow(v,1/2.2));
 const FIN = {clear:{a:.1,body:.6,rim:3}, frosted:{a:.5,body:1,rim:2}};
-const st = {arm:true, grad:.4, finish:'clear', fx:'ocean', bri:.65, amb:.15, spd:1, col:[56,200,255], play:!matchMedia('(prefers-reduced-motion: reduce)').matches, t:3};
+const st = {arm:true, grad:0, finish:'clear', fx:'ocean', bri:.65, amb:.15, spd:1, col:[56,200,255], play:!matchMedia('(prefers-reduced-motion: reduce)').matches, t:3};
 
 const hsl=(h,s,l)=>{h=((h%360)+360)%360/360;const f=n=>{const k=(n+h*12)%12;return l-s*Math.min(l,1-l)*Math.max(-1,Math.min(k-3,9-k,1))};return [f(0)*255,f(8)*255,f(4)*255]};
 const FX = {
@@ -114,6 +144,14 @@ const FX = {
   swim:{name:'Swim pulse',f:(i,t)=>{const ph=(t*.8)%1.6-i*.09;const v=.12+.88*Math.exp(-((ph-.3)**2)/.02);return [hsl(285-i*12,.85,.6),v]}},
   rainbow:{name:'Rainbow chase',f:(i,t)=>[hsl(t*70+i*60,1,.5),1]},
   breathe:{name:'Breathe',f:(i,t)=>[st.col,.08+.92*(.5-.5*Math.cos(t*1.3))]},
+  // head breathes in and out; as it breathes out, a pulse runs down the arm. Each arm LED holds and
+  // fades slowly, and they all go dark together just after the pulse reaches the tip (4 s cycle)
+  jelly:{name:'Breathe + pulse',f:(i,t)=>{
+    const T=4, p=t%T, k=i-leds.length;
+    if(k<0) return [st.col, .06+.94*(p<2.8 ? Math.pow(Math.sin(Math.PI*p/2.8),2) : 0)];
+    const on=1.7+k*.24, off=3.1, d=p-on;   // pulse reaches arm LED k at `on`; the whole arm is dark by `off`
+    return [st.col, .04+.96*(d<0 ? Math.exp(-d*d/.02) : Math.pow(Math.max(0,1-d/(off-on)),1.4))];
+  }},
   solid:{name:'Solid',f:()=>[st.col,1]},
   warm:{name:'Warm white',f:()=>[[255,196,140],1]},
 };
@@ -139,7 +177,7 @@ function field(c, cols, tcols){
   });
   TOPS.forEach((l,k)=>{   // top-facing: light spreads evenly into the board around the package
     const [col,I]=tcols[k]; if(I<=0.003) return;
-    rad(c,l.px,l.py,6*mm,col,I*.5,[[0,1],[.15,.5],[.45,.12],[1,0]]);
+    rad(c,l.px,l.py,9*mm,col,I*.5,[[0,1],[.2,.6],[.5,.2],[1,0]]);
     rad(c,l.px,l.py,2*mm,col,I,[[0,1],[1,0]]);
   });
   c.globalCompositeOperation='source-over';
@@ -150,10 +188,10 @@ function masked(dst, src, mask){
 }
 let I = {};
 function frame(){
-  const cols = leds.map((l,i)=>{const [c,v]=FX[st.fx].f(i,st.t*st.spd);return [c,v*st.bri]});
-  leds.forEach((l,i)=>{const [c,v]=cols[i];const d=document.getElementById('d'+i);const k=.25+.75*Math.min(1,v/Math.max(st.bri,.05));d.style.background=d.style.color=`rgb(${c[0]*k|0},${c[1]*k|0},${c[2]*k|0})`});
-  const tcols = TOPS.map((l,k)=>{const [c,v]=FX[st.fx].f(leds.length+k,st.t*st.spd); return [c, st.arm ? v*st.bri*Math.pow(1-st.grad,k) : 0]});
-  TOPS.forEach((l,k)=>{const [c,v]=tcols[k];const d=document.getElementById('a'+k);if(!d)return;const q=.15+.85*Math.min(1,v/Math.max(st.bri,.05));d.style.background=d.style.color=`rgb(${c[0]*q|0},${c[1]*q|0},${c[2]*q|0})`});
+  const cols = leds.map((l,i)=>{const [c,v]=FX[st.fx].f(i,st.t*st.spd);return [c,v*st.bri*GAIN]});
+  leds.forEach((l,i)=>{const [c,v]=cols[i];const d=document.getElementById('d'+i);const k=.25+.75*Math.min(1,v/GAIN/Math.max(st.bri,.05));d.style.background=d.style.color=`rgb(${c[0]*k|0},${c[1]*k|0},${c[2]*k|0})`});
+  const tcols = TOPS.map((l,k)=>{const [c,v]=FX[st.fx].f(leds.length+k,st.t*st.spd); return [c, st.arm ? v*st.bri*GAIN*ARM[k]*Math.pow(1-st.grad,k) : 0]});
+  TOPS.forEach((l,k)=>{const [c,v]=tcols[k];const d=document.getElementById('a'+k);if(!d)return;const q=.15+.85*Math.min(1,v/GAIN/Math.max(st.bri,.05));d.style.background=d.style.color=`rgb(${c[0]*q|0},${c[1]*q|0},${c[2]*q|0})`});
   const fc=F.getContext('2d'); field(fc,cols,tcols);
   ctx.globalCompositeOperation='source-over'; ctx.clearRect(0,0,A.W,A.H);
   // ambient board
@@ -191,7 +229,7 @@ function frame(){
   leds.forEach((l,i)=>{
     const [col,v]=cols[i]; if(v<=0.003) return;
     const qx=l.px+l.dx*.75*mm, qy=l.py+l.dy*.75*mm, w=Math.min(1,v*1.4);
-    const hot=col.map(c=>c+(255-c)*.55*w);
+    const hot=col.map(c=>c+(255-c)*.8*w);
     ctx.save(); ctx.translate(qx,qy); ctx.rotate(Math.atan2(l.dy,l.dx)+Math.PI/2);
     ctx.fillStyle=`rgba(${hot[0]|0},${hot[1]|0},${hot[2]|0},${Math.min(1,.35+v)})`;
     ctx.beginPath(); ctx.ellipse(0,0,1.25*mm,.32*mm,0,0,Math.PI*2); ctx.fill();
@@ -200,8 +238,8 @@ function frame(){
   });
   TOPS.forEach((l,k)=>{   // top-facing LED: square lens seen face-on, hot centre, soft halo
     const [col,v]=tcols[k]; if(v<=0.003) return;
-    const w=Math.min(1,v*1.4), hot=col.map(c=>c+(255-c)*.6*w), s=.75*mm;
-    rad(ctx,l.px,l.py,4.5*mm,col,v*.55,[[0,1],[.25,.35],[1,0]]);
+    const w=Math.min(1,v*1.4), hot=col.map(c=>c+(255-c)*.85*w), s=.75*mm;
+    rad(ctx,l.px,l.py,5.5*mm,col,v*.5,[[0,1],[.25,.35],[1,0]]);
     ctx.fillStyle=`rgba(${hot[0]|0},${hot[1]|0},${hot[2]|0},${Math.min(1,.4+v)})`;
     ctx.beginPath(); ctx.roundRect(l.px-s,l.py-s,2*s,2*s,.25*mm); ctx.fill();
     rad(ctx,l.px,l.py,1.4*mm,[255,255,255],v*.8,[[0,1],[.5,.3],[1,0]]);
@@ -293,6 +331,14 @@ function scene(cols){
   c.fillStyle='#9aa1a8'; c.fillRect(plugX-4.2*smm, topEdge-1.6*smm, 8.4*smm, 1.6*smm);
   // ornament
   c.drawImage(O, OXp, OYp, A.W*K, A.H*K);
+  // glare around each LED, spilling past the board edge
+  c.globalCompositeOperation='lighter';
+  [...leds,...TOPS].forEach((l,i)=>{
+    const [col,v]=cols[i]; if(v<=0.003) return;
+    const x=OXp+l.px*K, y=OYp+l.py*K, arm=i>=leds.length;
+    rad(c,x,y,(arm?15:12)*smm,col,Math.min(1.3,v)*(arm?.42:.26),[[0,1],[.15,.6],[.4,.2],[.7,.05],[1,0]]);
+  });
+  c.globalCompositeOperation='source-over';
   // sharp foreground branches, rim-lit by the ornament
   c.drawImage(NEAR,0,0);
   c.globalCompositeOperation='lighter'; c.globalAlpha=.5;
