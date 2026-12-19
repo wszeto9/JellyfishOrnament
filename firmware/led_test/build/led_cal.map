@@ -1,0 +1,192 @@
+Archive member included to satisfy reference by file (symbol)
+
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+                              C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o (__aeabi_uidiv)
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+                              C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o (__aeabi_idiv)
+C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_dvmd_tls.o)
+                              C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o) (__aeabi_idiv0)
+
+Discarded input sections
+
+ .group         0x00000000        0xc C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .group         0x00000000        0xc C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text          0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .data          0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .bss           0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .comment       0x00000000       0x44 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .ARM.attributes
+                0x00000000       0x2c C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text          0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+ .data          0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+ .bss           0x00000000        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+ .ARM.attributes
+                0x00000000       0x22 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+ .data          0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+ .bss           0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+ .ARM.attributes
+                0x00000000       0x1e C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+ .text          0x00000000      0x1d4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+ .data          0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+ .bss           0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+ .debug_frame   0x00000000       0x20 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+ .ARM.attributes
+                0x00000000       0x1e C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_divsi3.o)
+ .data          0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_dvmd_tls.o)
+ .bss           0x00000000        0x0 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_dvmd_tls.o)
+ .ARM.attributes
+                0x00000000       0x1e C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_dvmd_tls.o)
+
+Memory Configuration
+
+Name             Origin             Length             Attributes
+FLASH            0x08000000         0x0000f800         xr
+RAM              0x20000000         0x00006000         xrw
+*default*        0x00000000         0xffffffff
+
+Linker script and memory map
+
+LOAD C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+LOAD C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+LOAD C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a
+                0x20006000                        _estack = (ORIGIN (RAM) + LENGTH (RAM))
+
+.isr_vector     0x08000000       0x40
+ *(.isr_vector)
+ .isr_vector    0x08000000       0x40 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.text           0x08000040      0x47c
+ *(.text*)
+ .text.delay_ms
+                0x08000040       0x38 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.dfu_free_slot
+                0x08000078       0x24 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.flash_ready
+                0x0800009c       0x1c C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.dfu_mark
+                0x080000b8       0x90 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.Default_Handler
+                0x08000148        0x2 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ *fill*         0x0800014a        0x2 
+ .text.show     0x0800014c       0x38 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.fill.constprop.0
+                0x08000184       0x4c C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .text.startup.main
+                0x080001d0      0x18c C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                0x080001d0                main
+ .text.Reset_Handler
+                0x0800035c       0x38 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                0x0800035c                Reset_Handler
+ .text          0x08000394      0x114 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+                0x08000394                __aeabi_uidiv
+                0x08000394                __udivsi3
+                0x080004a0                __aeabi_uidivmod
+ .text          0x080004a8        0x4 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_dvmd_tls.o)
+                0x080004a8                __aeabi_idiv0
+                0x080004a8                __aeabi_ldiv0
+ *(.rodata*)
+ .rodata.tent_trim
+                0x080004ac        0xf C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                0x080004bc                        . = ALIGN (0x4)
+ *fill*         0x080004bb        0x1 
+                0x080004bc                        _sidata = LOADADDR (.data)
+
+.glue_7         0x080004bc        0x0
+ .glue_7        0x080004bc        0x0 linker stubs
+
+.glue_7t        0x080004bc        0x0
+ .glue_7t       0x080004bc        0x0 linker stubs
+
+.vfp11_veneer   0x080004bc        0x0
+ .vfp11_veneer  0x080004bc        0x0 linker stubs
+
+.v4_bx          0x080004bc        0x0
+ .v4_bx         0x080004bc        0x0 linker stubs
+
+.iplt           0x080004bc        0x0
+ .iplt          0x080004bc        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.data           0x20000000       0x3c load address 0x080004bc
+                0x20000000                        . = ALIGN (0x4)
+                0x20000000                        _sdata = .
+ *(.ramfunc*)
+ .ramfunc       0x20000000       0x3c C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+                0x20000000                sk_send
+ *(.data*)
+                0x2000003c                        . = ALIGN (0x4)
+                0x2000003c                        _edata = .
+
+.igot.plt       0x2000003c        0x0 load address 0x080004f8
+ .igot.plt      0x2000003c        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.rel.dyn        0x2000003c        0x0 load address 0x080004f8
+ .rel.iplt      0x2000003c        0x0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.bss            0x2000003c       0x30 load address 0x080004f8
+                0x2000003c                        . = ALIGN (0x4)
+                0x2000003c                        _sbss = .
+ *(.bss*)
+ .bss.cal_mask  0x2000003c        0x4 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                0x2000003c                cal_mask
+ .bss.cal_rgb   0x20000040        0x4 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                0x20000040                cal_rgb
+ .bss.tent      0x20000044        0xf C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .bss.body      0x20000053       0x18 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ *(COMMON)
+                0x2000006c                        . = ALIGN (0x4)
+ *fill*         0x2000006b        0x1 
+                0x2000006c                        _ebss = .
+
+/DISCARD/
+ *(.ARM.exidx*)
+ *(.ARM.attributes)
+ *(.comment)
+OUTPUT(build/led_cal.elf elf32-littlearm)
+LOAD linker stubs
+
+.debug_info     0x00000000      0x99f
+ .debug_info    0x00000000      0x96e C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_info    0x0000096e       0x31 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+
+.debug_abbrev   0x00000000      0x41c
+ .debug_abbrev  0x00000000      0x3f4 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_abbrev  0x000003f4       0x28 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+
+.debug_loclists
+                0x00000000      0x2a7
+ .debug_loclists
+                0x00000000      0x2a7 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.debug_aranges  0x00000000       0x80
+ .debug_aranges
+                0x00000000       0x60 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_aranges
+                0x00000060       0x20 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+
+.debug_rnglists
+                0x00000000       0xd0
+ .debug_rnglists
+                0x00000000       0xd0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.debug_macro    0x00000000      0xf38
+ .debug_macro   0x00000000      0x13c C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_macro   0x0000013c      0xaae C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_macro   0x00000bea      0x34e C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+
+.debug_line     0x00000000      0x783
+ .debug_line    0x00000000      0x729 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_line    0x00000729       0x5a C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+
+.debug_str      0x00000000     0x3c75
+ .debug_str     0x00000000     0x3c75 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+                               0x3dcc (size before relaxing)
+ .debug_str     0x00003c75       0x62 C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
+
+.debug_frame    0x00000000      0x100
+ .debug_frame   0x00000000       0xe0 C:\Users\WINNIE~1\AppData\Local\Temp\ccMhoQlZ.o
+ .debug_frame   0x000000e0       0x20 C:/ST/STM32CubeIDE_1.19.0/STM32CubeIDE/plugins/com.st.stm32cube.ide.mcu.externaltools.gnu-tools-for-stm32.13.3.rel1.win32_1.0.0.202411081344/tools/bin/../lib/gcc/arm-none-eabi/13.3.1/thumb/v6-m/nofp\libgcc.a(_udivsi3.o)
+
+.debug_line_str
+                0x00000000       0x4c
+ .debug_line_str
+                0x00000000       0x4c C:\Users\WINNIE~1\AppData\Local\Temp\ccsHYAt2.o
