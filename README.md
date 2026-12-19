@@ -4,12 +4,14 @@ Holiday gifts!
 
 A jellyfish-shaped circuit board with 13 colour LEDs. It plugs into any USB-C port or charger and plays a light pattern. You can design your own pattern in the browser, or change the code.
 
+**[Open the settings page](https://wszeto9.github.io/JellyfishOrnament/)**
+
 ## Change the lights
 
 You need Chrome or Edge on a computer, and a USB-C cable that carries data (some only charge).
 
 1. Plug the ornament into the computer.
-2. Open `docs/index.html` in Chrome.
+2. Open the [settings page](https://wszeto9.github.io/JellyfishOrnament/) in Chrome or Edge.
 3. Press **Connect** and pick the ornament from the list. It may be called "GENERIC_C071G8UX CDC in FS Mode".
 4. Pick a pattern and colours, or edit the keyframes. The ornament follows along as you go.
 5. Press **Save to ornament** to keep it. After that it plays your pattern anywhere, with no computer.
@@ -61,7 +63,7 @@ To go back to the original code, put the ornament in update mode and use STM32Cu
 | `Settings.cpp`, `Flash.cpp` | Saves the pattern on the chip |
 | `UpdateMode.cpp` | Gets into update mode. Keep `updateModeTick()` in `loop()`, or the plug-unplug trick stops working. |
 
-`docs/index.html` is the whole settings page: one file, with no libraries or build step. `firmware/led_test` is the test program for newly built boards.
+`docs/index.html` is the whole [settings page](https://wszeto9.github.io/JellyfishOrnament/): one file, with no libraries or build step. You can also open your own copy straight from disk, and it works offline. `firmware/led_test` is the test program for newly built boards.
 
 ## USB commands
 
