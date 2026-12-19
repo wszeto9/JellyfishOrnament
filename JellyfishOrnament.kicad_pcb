@@ -178,7 +178,7 @@
 	(net 35 "Net-(U7-DOUT)")
 	(net 36 "Net-(U8-DOUT)")
 	(net 37 "Net-(U10-DIN)")
-	(net 38 "unconnected-(U3-VDDIO2-Pad17)")
+	(net 38 "unconnected-(U3-PC6-Pad17)")
 	(net 39 "Net-(U10-DOUT)")
 	(net 40 "Net-(U11-DOUT)")
 	(net 41 "unconnected-(U12-DOUT-Pad2)")
@@ -5660,7 +5660,7 @@
 				)
 			)
 		)
-		(property "Value" "STM32C071G8UxN"
+		(property "Value" "STM32C071G8Ux"
 			(at 0 3.330001 90)
 			(layer "F.Fab")
 			(uuid "8523e18a-c125-4115-91c0-b3b7a2e958b0")
@@ -5683,7 +5683,7 @@
 				)
 			)
 		)
-		(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 25 GPIO, UFQFPN28_N"
+		(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 26 GPIO, UFQFPN28_GP"
 			(at 0 0 90)
 			(layer "F.Fab")
 			(hide yes)
@@ -6220,9 +6220,9 @@
 			(size 0.875 0.25)
 			(layers "F.Cu" "F.Mask" "F.Paste")
 			(roundrect_rratio 0.25)
-			(net 38 "unconnected-(U3-VDDIO2-Pad17)")
-			(pinfunction "VDDIO2")
-			(pintype "power_in")
+			(net 38 "unconnected-(U3-PC6-Pad17)")
+			(pinfunction "PC6")
+			(pintype "bidirectional")
 			(uuid "648a0384-bdb2-4bf7-b5ed-d4ca3affdb0b")
 		)
 		(pad "18" smd roundrect

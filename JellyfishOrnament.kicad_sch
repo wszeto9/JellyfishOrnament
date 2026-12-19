@@ -1545,12 +1545,12 @@
 			)
 			(embedded_fonts no)
 		)
-		(symbol "MCU_ST_STM32C0:STM32C071G8UxN"
+		(symbol "MCU_ST_STM32C0:STM32C071G8Ux"
 			(exclude_from_sim no)
 			(in_bom yes)
 			(on_board yes)
 			(property "Reference" "U"
-				(at -10.16 24.13 0)
+				(at -7.62 24.13 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1558,8 +1558,8 @@
 					(justify left)
 				)
 			)
-			(property "Value" "STM32C071G8UxN"
-				(at 5.08 24.13 0)
+			(property "Value" "STM32C071G8Ux"
+				(at 2.54 24.13 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1568,7 +1568,7 @@
 				)
 			)
 			(property "Footprint" "Package_DFN_QFN:QFN-28_4x4mm_P0.5mm"
-				(at -10.16 -20.32 0)
+				(at -7.62 -20.32 0)
 				(effects
 					(font
 						(size 1.27 1.27)
@@ -1586,7 +1586,7 @@
 					(hide yes)
 				)
 			)
-			(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 25 GPIO, UFQFPN28_N"
+			(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 26 GPIO, UFQFPN28_GP"
 				(at 0 0 0)
 				(effects
 					(font
@@ -1613,10 +1613,10 @@
 					(hide yes)
 				)
 			)
-			(symbol "STM32C071G8UxN_0_1"
+			(symbol "STM32C071G8Ux_0_1"
 				(rectangle
-					(start -10.16 -20.32)
-					(end 10.16 22.86)
+					(start -7.62 -20.32)
+					(end 7.62 22.86)
 					(stroke
 						(width 0.254)
 						(type default)
@@ -1626,9 +1626,9 @@
 					)
 				)
 			)
-			(symbol "STM32C071G8UxN_1_1"
+			(symbol "STM32C071G8Ux_1_1"
 				(pin bidirectional line
-					(at -12.7 17.78 0)
+					(at -10.16 17.78 0)
 					(length 2.54)
 					(name "PF2"
 						(effects
@@ -1648,7 +1648,27 @@
 					(alternate "TIM1_CH4" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 12.7 0)
+					(at -10.16 12.7 0)
+					(length 2.54)
+					(name "PC6"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(number "17"
+						(effects
+							(font
+								(size 1.27 1.27)
+							)
+						)
+					)
+					(alternate "TIM2_CH3" bidirectional line)
+					(alternate "TIM3_CH1" bidirectional line)
+				)
+				(pin bidirectional line
+					(at -10.16 10.16 0)
 					(length 2.54)
 					(name "PC14"
 						(effects
@@ -1678,7 +1698,7 @@
 					(alternate "USART2_RTS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 10.16 0)
+					(at -10.16 7.62 0)
 					(length 2.54)
 					(name "PC15"
 						(effects
@@ -1701,7 +1721,7 @@
 					(alternate "TIM3_CH3" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 5.08 0)
+					(at -10.16 2.54 0)
 					(length 2.54)
 					(name "PB0"
 						(effects
@@ -1724,7 +1744,7 @@
 					(alternate "TIM3_CH3" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 2.54 0)
+					(at -10.16 0 0)
 					(length 2.54)
 					(name "PB1"
 						(effects
@@ -1747,7 +1767,7 @@
 					(alternate "TIM3_CH4" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 0 0)
+					(at -10.16 -2.54 0)
 					(length 2.54)
 					(name "PB3"
 						(effects
@@ -1774,7 +1794,7 @@
 					(alternate "USART1_RTS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 -2.54 0)
+					(at -10.16 -5.08 0)
 					(length 2.54)
 					(name "PB4"
 						(effects
@@ -1799,7 +1819,7 @@
 					(alternate "USART1_NSS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 -5.08 0)
+					(at -10.16 -7.62 0)
 					(length 2.54)
 					(name "PB5"
 						(effects
@@ -1824,7 +1844,7 @@
 					(alternate "TIM3_CH3" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 -7.62 0)
+					(at -10.16 -10.16 0)
 					(length 2.54)
 					(name "PB6"
 						(effects
@@ -1863,7 +1883,7 @@
 					(alternate "USART1_TX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 -10.16 0)
+					(at -10.16 -12.7 0)
 					(length 2.54)
 					(name "PB7"
 						(effects
@@ -1893,7 +1913,7 @@
 					(alternate "USART2_NSS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at -12.7 -12.7 0)
+					(at -10.16 -15.24 0)
 					(length 2.54)
 					(name "PB8"
 						(effects
@@ -1952,26 +1972,8 @@
 						)
 					)
 				)
-				(pin power_in line
-					(at 2.54 25.4 270)
-					(length 2.54)
-					(name "VDDIO2"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-					(number "17"
-						(effects
-							(font
-								(size 1.27 1.27)
-							)
-						)
-					)
-				)
 				(pin bidirectional line
-					(at 12.7 17.78 180)
+					(at 10.16 17.78 180)
 					(length 2.54)
 					(name "PA0"
 						(effects
@@ -1999,7 +2001,7 @@
 					(alternate "USART2_NSS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 15.24 180)
+					(at 10.16 15.24 180)
 					(length 2.54)
 					(name "PA1"
 						(effects
@@ -2028,7 +2030,7 @@
 					(alternate "USART2_RTS" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 12.7 180)
+					(at 10.16 12.7 180)
 					(length 2.54)
 					(name "PA2"
 						(effects
@@ -2056,7 +2058,7 @@
 					(alternate "USART2_TX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 10.16 180)
+					(at 10.16 10.16 180)
 					(length 2.54)
 					(name "PA3"
 						(effects
@@ -2080,7 +2082,7 @@
 					(alternate "USART2_RX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 7.62 180)
+					(at 10.16 7.62 180)
 					(length 2.54)
 					(name "PA4"
 						(effects
@@ -2110,7 +2112,7 @@
 					(alternate "USB_NOE" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 5.08 180)
+					(at 10.16 5.08 180)
 					(length 2.54)
 					(name "PA5"
 						(effects
@@ -2136,7 +2138,7 @@
 					(alternate "USART2_RX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 2.54 180)
+					(at 10.16 2.54 180)
 					(length 2.54)
 					(name "PA6"
 						(effects
@@ -2161,7 +2163,7 @@
 					(alternate "TIM3_CH1" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 0 180)
+					(at 10.16 0 180)
 					(length 2.54)
 					(name "PA7"
 						(effects
@@ -2187,7 +2189,7 @@
 					(alternate "TIM3_CH2" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -2.54 180)
+					(at 10.16 -2.54 180)
 					(length 2.54)
 					(name "PA8"
 						(effects
@@ -2221,7 +2223,7 @@
 					(alternate "USART2_TX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -5.08 180)
+					(at 10.16 -5.08 180)
 					(length 2.54)
 					(name "PA11"
 						(effects
@@ -2248,7 +2250,7 @@
 					(alternate "USB_DM" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -7.62 180)
+					(at 10.16 -7.62 180)
 					(length 2.54)
 					(name "PA12"
 						(effects
@@ -2275,7 +2277,7 @@
 					(alternate "USB_DP" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -10.16 180)
+					(at 10.16 -10.16 180)
 					(length 2.54)
 					(name "PA13"
 						(effects
@@ -2299,7 +2301,7 @@
 					(alternate "USB_NOE" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -12.7 180)
+					(at 10.16 -12.7 180)
 					(length 2.54)
 					(name "PA14"
 						(effects
@@ -2328,7 +2330,7 @@
 					(alternate "USART2_TX" bidirectional line)
 				)
 				(pin bidirectional line
-					(at 12.7 -15.24 180)
+					(at 10.16 -15.24 180)
 					(length 2.54)
 					(name "PA15"
 						(effects
@@ -4044,7 +4046,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 76.2) (xy 232.41 76.2)
+			(xy 222.25 76.2) (xy 232.41 76.2)
 		)
 		(stroke
 			(width 0)
@@ -4124,7 +4126,7 @@
 	)
 	(wire
 		(pts
-			(xy 195.58 50.8) (xy 199.39 50.8)
+			(xy 195.58 50.8) (xy 201.93 50.8)
 		)
 		(stroke
 			(width 0)
@@ -4234,7 +4236,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 81.28) (xy 232.41 81.28)
+			(xy 222.25 81.28) (xy 232.41 81.28)
 		)
 		(stroke
 			(width 0)
@@ -4244,7 +4246,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 78.74) (xy 232.41 78.74)
+			(xy 222.25 78.74) (xy 232.41 78.74)
 		)
 		(stroke
 			(width 0)
@@ -4344,7 +4346,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 55.88) (xy 236.22 55.88)
+			(xy 222.25 55.88) (xy 236.22 55.88)
 		)
 		(stroke
 			(width 0)
@@ -4424,7 +4426,7 @@
 	)
 	(wire
 		(pts
-			(xy 184.15 81.28) (xy 199.39 81.28)
+			(xy 184.15 83.82) (xy 201.93 83.82)
 		)
 		(stroke
 			(width 0)
@@ -4494,7 +4496,7 @@
 	)
 	(wire
 		(pts
-			(xy 224.79 73.66) (xy 232.41 73.66)
+			(xy 222.25 73.66) (xy 232.41 73.66)
 		)
 		(stroke
 			(width 0)
@@ -4883,7 +4885,7 @@
 		(uuid "2b96f203-6ede-4a74-b4aa-fe0b2035821e")
 	)
 	(label "NEOPX_BODY"
-		(at 184.15 81.28 0)
+		(at 184.15 83.82 0)
 		(effects
 			(font
 				(size 1.27 1.27)
@@ -6513,7 +6515,7 @@
 		)
 	)
 	(symbol
-		(lib_id "MCU_ST_STM32C0:STM32C071G8UxN")
+		(lib_id "MCU_ST_STM32C0:STM32C071G8Ux")
 		(at 212.09 68.58 0)
 		(unit 1)
 		(exclude_from_sim no)
@@ -6531,7 +6533,7 @@
 				(justify left)
 			)
 		)
-		(property "Value" "STM32C071G8UxN"
+		(property "Value" "STM32C071G8Ux"
 			(at 214.2333 93.98 0)
 			(effects
 				(font
@@ -6559,7 +6561,7 @@
 				(hide yes)
 			)
 		)
-		(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 25 GPIO, UFQFPN28_N"
+		(property "Description" "STMicroelectronics Arm Cortex-M0+ MCU, 64KB flash, 24KB RAM, 26 GPIO, UFQFPN28_GP"
 			(at 212.09 68.58 0)
 			(effects
 				(font

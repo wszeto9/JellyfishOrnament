@@ -86,7 +86,7 @@ You can also control it from a serial terminal or your own script. Send one comm
 
 ## Building your own board
 
-The KiCad files are in this folder. Fit the **STM32C071G8U6** for U3, not the STM32C071G8U6**N** that the schematic and BOM list. The N version takes power for its USB pins from pin 17 (VDDIO2), which this board leaves unconnected, so USB isn't expected to work with it.
+The KiCad files are in this folder. U3 must be the **STM32C071G8U6**, not the similar STM32C071G8U6**N**. The N version takes power for its USB pins from pin 17, which this board leaves unconnected, so USB isn't expected to work with it.
 
 ## License
 
