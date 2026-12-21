@@ -1,0 +1,2 @@
+-DUSB_PRODUCT_STRING="\"Jellyfish Ornament\""
+-DUSB_MANUFACTURER_STRING="\"Winnie <3\""

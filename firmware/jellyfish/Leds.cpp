@@ -15,12 +15,10 @@ static uint8_t wire[LED_COUNT][3];   // what is sent: green, red, blue
 
 /*
  * The tail LEDs are not all the same part. The last one (U17, SK6805-EC14)
- * gives about a tenth of the light of the others, so U16 is turned down to
- * halfway between its neighbours to make the tip taper smoothly.
- * Measured: see firmware/led_test/cal/README.md. 255 = unchanged.
+ * gives about a tenth of the light of the others. U16 used to be turned down
+ * to taper towards it (see firmware/led_test/cal/README.md), but that
+ * caused strange effects, so every LED is now treated the same.
  */
-static const uint8_t U16_TRIM[3] = { 169, 176, 166 };
-static const int U16 = 11;
 
 void ledsBegin() {
   pinMode(HEAD_PIN, OUTPUT);
@@ -50,8 +48,7 @@ void showLeds() {
   for (int i = 0; i < LED_COUNT; i++) {
     for (int k = 0; k < 3; k++) {
       int c = GRB[k];
-      uint32_t trim = (i == U16) ? U16_TRIM[c] : 255;
-      wire[i][k] = (color[i][c] * level * trim + 32512) / 65025;
+      wire[i][k] = (color[i][c] * level + 127) / 255;
     }
   }
 

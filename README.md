@@ -12,7 +12,7 @@ You need Chrome or Edge on a computer, and a USB-C cable that carries data (some
 
 1. Plug the ornament into the computer.
 2. Open the [settings page](https://wszeto9.github.io/JellyfishOrnament/) in Chrome or Edge.
-3. Press **Connect** and pick the ornament from the list. It may be called "GENERIC_C071G8UX CDC in FS Mode".
+3. Press **Connect** and pick the ornament from the list. It is called "Jellyfish Ornament" (older ornaments may show "GENERIC_C071G8UX CDC in FS Mode").
 4. Pick a pattern and colours, or edit the keyframes. The ornament follows along as you go.
 5. Press **Save to ornament** to keep it. After that it plays your pattern anywhere, with no computer.
 
@@ -29,7 +29,7 @@ The code is an Arduino sketch in `firmware/jellyfish`.
 1. Install the [Arduino IDE](https://www.arduino.cc/en/software) and [STM32CubeProgrammer](https://www.st.com/en/development-tools/stm32cubeprog.html). The second one does the uploading.
 2. In the Arduino IDE, open **File > Preferences** and add this to "Additional boards manager URLs":
    `https://github.com/stm32duino/BoardManagerFiles/raw/main/package_stmicroelectronics_index.json`
-3. In **Tools > Board > Boards Manager**, install **STM32 MCU based boards**, version 2.12.0 or newer.
+3. In **Tools > Board > Boards Manager**, install **STM32 MCU based boards**, version 2.12.0 or newer (the prebuilt file was built with 3.1.0). The USB name comes from `firmware/jellyfish/build_opt.h`.
 4. Open `firmware/jellyfish/jellyfish.ino` and set these in the **Tools** menu:
 
 | Setting | Value |
