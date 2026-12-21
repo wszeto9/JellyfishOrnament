@@ -50,6 +50,18 @@ If the ornament ever seems dead, it is probably in update mode. Unplug it, wait 
 
 To go back to the original code, put the ornament in update mode and use STM32CubeProgrammer (USB) to write `firmware/jellyfish-prebuilt.bin` to address `0x08000000`.
 
+### Install firmware from the settings page
+
+The settings page can also install firmware, under **Files, code and updates > Advanced: install firmware**: the latest `jellyfish-prebuilt.bin` from GitHub, or a `.bin` you built. The saved pattern stays. It works in Chrome or Edge on a computer or an Android phone.
+
+**Windows needs the WinUSB driver for this.** In update mode the ornament shows up as "DFU in FS Mode", and Chrome can only use it if Windows has given it the WinUSB driver. If ST's tools are installed, Windows usually gives it their own driver instead, and the page then says it couldn't open the ornament. To fix it:
+
+1. Put the ornament in update mode.
+2. Run [Zadig](https://zadig.akeo.ie/). In **Options**, tick **List All Devices**.
+3. Pick **DFU in FS Mode**, choose **WinUSB**, and press **Replace Driver** (or **Install Driver**).
+
+You only need to do this once per computer. STM32CubeProgrammer may stop seeing the ornament over USB afterwards; this hasn't been tested. Android and the normal USB connection (Connect on the settings page) don't need any of this.
+
 ### Where things are
 
 | File | What it does |
@@ -90,4 +102,4 @@ The KiCad files are in this folder. U3 must be the **STM32C071G8U6**, not the si
 
 ## License
 
-MIT. See [LICENSE](LICENSE).
+MIT, with one added condition: the files may not be used to train or fine-tune AI or machine learning models, or be put in a dataset for that, without written permission. See [LICENSE](LICENSE).
