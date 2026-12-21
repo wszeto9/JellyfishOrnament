@@ -398,9 +398,11 @@ const PRESETS = {
     { ms: 2400, blend: SMOOTH, leds: each(i => dim(c(i), .06)) },
     { ms: 2400, blend: SMOOTH, leds: each(c) }]],
   swim: ['Swim pulse', c =>
+    // A pulse runs from the top of the head to the tip of the tail, reaching
+    // each light by its height, so lights level with each other flash together.
     sample(every(100, 2400), 2400, t => each(i => {
-      const place = i < HEAD ? AROUND.indexOf(i) : i;
-      const d = t - .3 - place * .12;
+      const ys = POS.map(p => p[1]), top = Math.min(...ys), bottom = Math.max(...ys);
+      const d = t - .3 - 1.44 * (POS[i][1] - top) / (bottom - top);
       return dim(c(i), .08 + .92 * Math.exp(-d * d / .03));
     }))],
   drift: ['Drift', (c, cols) =>
@@ -867,10 +869,61 @@ async function readOrnament() {
   render();
 }
 
+// Phones: Chrome on Android has no Web Serial for USB, but it has WebUSB, and
+// the ornament is a standard USB serial (CDC-ACM) device, so the page can talk
+// to it directly. This offers the few parts of Web Serial the page uses.
+// (Computers keep Web Serial: there the system's serial driver holds the device.)
+class UsbSerialPort {
+  constructor(dev) { this.dev = dev; }
+  async open({ baudRate }) {
+    const d = this.dev;
+    await d.open();
+    if (!d.configuration) await d.selectConfiguration(1);
+    const find = cls => d.configuration.interfaces.find(i => i.alternates[0].interfaceClass === cls);
+    const control = find(2), data = find(10);      // CDC control, CDC data
+    if (!data) throw new Error("This device isn't the ornament");
+    this.control = (control || data).interfaceNumber;
+    if (control) await d.claimInterface(control.interfaceNumber);
+    await d.claimInterface(data.interfaceNumber);
+    const ends = data.alternates[0].endpoints;
+    const inEnd = ends.find(e => e.direction === 'in' && e.type === 'bulk');
+    const outEnd = ends.find(e => e.direction === 'out' && e.type === 'bulk');
+    // Line coding: speed, 1 stop bit, no parity, 8 data bits. The speed doesn't matter over USB.
+    const coding = new DataView(new ArrayBuffer(7));
+    coding.setUint32(0, baudRate, true); coding.setUint8(6, 8);
+    await this.request(0x20, 0, coding);
+    this.readable = new ReadableStream({
+      async pull(ctl) {
+        while (true) {                             // wait for bytes; empty packets don't count
+          const r = await d.transferIn(inEnd.endpointNumber, inEnd.packetSize);
+          if (r.status === 'stall') { await d.clearHalt('in', inEnd.endpointNumber); continue; }
+          if (r.data && r.data.byteLength) { ctl.enqueue(new Uint8Array(r.data.buffer.slice(r.data.byteOffset, r.data.byteOffset + r.data.byteLength))); return; }
+        }
+      },
+    });
+    this.writable = new WritableStream({ write: chunk => d.transferOut(outEnd.endpointNumber, chunk) });
+  }
+  request(request, value, data) {
+    return this.dev.controlTransferOut({ requestType: 'class', recipient: 'interface', request, value, index: this.control }, data);
+  }
+  setSignals({ dataTerminalReady, requestToSend }) {
+    return this.request(0x22, (dataTerminalReady ? 1 : 0) | (requestToSend ? 2 : 0));
+  }
+  async close() { try { await this.dev.close(); } catch {} }
+}
+const onPhone = /Android/i.test(navigator.userAgent);
+const serialApi = !onPhone && 'serial' in navigator ? navigator.serial
+  : 'usb' in navigator ? {
+    async requestPort({ filters }) {
+      const dev = await navigator.usb.requestDevice({ filters: filters.map(f => ({ vendorId: f.usbVendorId, productId: f.usbProductId })) });
+      return new UsbSerialPort(dev);
+    },
+  } : null;
+
 $('connect').addEventListener('click', async () => {
   if (link) return disconnect('Disconnected');
   let port;
-  try { port = await navigator.serial.requestPort({ filters: [{ usbVendorId: 0x0483, usbProductId: 0x5740 }] }); }
+  try { port = await serialApi.requestPort({ filters: [{ usbVendorId: 0x0483, usbProductId: 0x5740 }] }); }
   catch { return; }                              // closed the chooser
   try {
     await port.open({ baudRate: 115200 });
@@ -1105,9 +1158,9 @@ preset = 'pulse';
 keys = build('pulse', 'custom');
 render();
 requestAnimationFrame(tick);
-if (!('serial' in navigator)) {
+if (!serialApi) {
   $('connect').disabled = true;
-  say('To connect, open this page in Chrome or Edge on a computer. You can still design patterns here.', true);
+  say('To connect, open this page in Chrome or Edge on a computer or Android phone. You can still design patterns here.', true);
 }
 </script>
 </body>
