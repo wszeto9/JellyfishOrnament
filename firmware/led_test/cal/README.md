@@ -57,6 +57,16 @@ If the spot finder picks up some other light in the room, pass the box yourself 
   - The U15:U17 ratio changes with brightness, so U16 is exactly halfway only at full.
 - Readings on directly viewed LEDs clip, and the glow around an LED depends on what is nearby. Use paper.
 
+## Colour at low levels (2026-12-20)
+
+`lowlevel.ps1` drives the normal jellyfish firmware over USB serial (no ST-Link) and photographs the 12 EC20s, or U17 alone with `-U17`, one colour per state. Cover the ornament with a sheet of white paper: seen directly, the LEDs clip even at level 2. `-Exposures 0` uses auto exposure, which suits comparing colours by eye across levels.
+
+Palette colours were shown with their brightest channel at 128 down to 2 and compared side by side. Hues hold down to about 8. Below that they drift: orange goes red first (its green fades faster), cyan and light blue go bluer, and at 2 most colours are wrong. Pink and purple hold best. So `Leds.cpp` raises a light whose brightest channel would come out between 1 and `MIN_LEVEL` up to `MIN_LEVEL`, keeping its colour, and only 0 is off; the settings page's preview does the same. `MIN_LEVEL` is 4 for now (dimmer, but orange leans red there); 8 holds every palette colour. Turning those lights off instead made patterns blink oddly as lights dropped out.
+
+Switching fast between 0 and a minimum level, to make the levels in between, flickers visibly at 333 Hz to 1 kHz, with regular or random timing: see `firmware/dither_test/dither_test.ino`. `burst.ps1` takes timed photo bursts for tests like that, but the webcam's exposure hides this flicker, so judge it by eye.
+
+This webcam's exposure steps and tone curve are not linear, so `lowlevel_curve.ps1` (absolute response curves) gives numbers that are mostly the camera; use the side-by-side colour photos instead.
+
 ## Files
 
 | File | Purpose |
