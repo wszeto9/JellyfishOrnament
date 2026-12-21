@@ -62,6 +62,9 @@ output{min-width:3.4em;color:var(--ink);font-variant-numeric:tabular-nums}
 details summary{cursor:pointer;color:var(--mute)}
 details[open] summary{margin-bottom:10px}
 .hint{color:var(--mute);font-size:14px;margin:0 0 10px}
+.swatch{display:inline-flex;gap:2px;margin-right:7px;vertical-align:-1px}
+.swatch i{width:11px;height:11px;border-radius:50%;box-shadow:0 0 0 1px #0006}
+progress{accent-color:var(--acc);height:10px}
 @media (max-height:700px){header{padding:8px 18px}main{padding-top:10px}.panel{padding:9px 14px;margin-bottom:8px}.hint{margin-bottom:6px}.row+.row{margin-top:7px}}
 @media (max-width:760px){main{grid-template-columns:minmax(0,1fr)}.jelly{position:static}.view{max-width:calc(56vh*.83)}#status{text-align:left}}
 </style>
@@ -87,6 +90,7 @@ details[open] summary{margin-bottom:10px}
     <section class="panel">
       <h2>Start from a pattern</h2>
       <div class="row" id="presets"></div>
+      <div class="row" id="palettes"><span style="color:var(--mute)">Palettes</span></div>
       <div class="row">
         <label>Head colour <input type="color" id="headColor" value="#38c8ff"></label>
         <label>Tail colour <input type="color" id="tailColor" value="#38c8ff"></label>
@@ -127,6 +131,20 @@ details[open] summary{margin-bottom:10px}
         <button id="dfu" disabled>Start update mode</button>
       </div>
       <p class="hint" style="margin:10px 0 0">Update mode turns the lights off and waits for new code from the Arduino IDE. Unplug the ornament to leave it.</p>
+      <details style="margin-top:14px">
+        <summary>Advanced: install firmware</summary>
+        <p class="hint">Replaces the code on the ornament, from GitHub or from a <code>.bin</code> file you built. The saved pattern stays. If it stops partway, the ornament stays in update mode, so you can try again.</p>
+        <div class="row">
+          <label>Firmware <select id="fwSource"><option value="latest">Latest from GitHub</option><option value="file">A .bin file on this computer</option></select></label>
+          <button id="fwPick" hidden>Choose file</button><span id="fwName" style="color:var(--mute)"></span>
+          <input type="file" id="fwFile" accept=".bin,application/octet-stream" hidden>
+        </div>
+        <div class="row">
+          <button id="flash">Install firmware</button>
+          <progress id="fwProgress" max="1" value="0" hidden style="flex:1 1 160px"></progress>
+        </div>
+        <p class="hint" id="fwHelp" style="margin:10px 0 0">If the ornament is connected, the first press puts it in update mode. Press again and pick "DFU in FS Mode". Not connected? Plug it in, unplug it within a second and plug it back in, then press Install. On Windows the browser can only use update mode with the WinUSB driver. If it can't open the ornament, install WinUSB for "DFU in FS Mode" with <a href="https://zadig.akeo.ie/" style="color:var(--acc)">Zadig</a>.</p>
+      </details>
     </details>
   </div>
 </main>
@@ -364,42 +382,77 @@ const sample = (times, total, at) => times.map((t, k) =>
   ({ ms: Math.round((times[k + 1] ?? total) - t), blend: LINEAR, leds: at(t / 1000) }));
 const every = (step, total) => Array.from({ length: Math.round(total / step) }, (_, k) => k * step);
 
+// A pattern is how the lights move; a palette is which colours they use. Any
+// pattern goes with any palette. Each pattern gets `c(i)`, light i's colour, and
+// `cols`, the whole palette, for patterns that roll the colours along.
 const PRESETS = {
-  pulse: ['Breathe + pulse', (head, tail) =>
+  pulse: ['Breathe + pulse', c =>
     // The head breathes in and out. As it breathes out, a pulse runs down the tail;
     // each tail light then fades slowly and they all go dark together.
     sample([0, 350, 700, 1050, 1400, 1550, 1700, 1940, 2180, 2420, 2660, 2800, 2950, 3100], 4000, t => each(i => {
-      if (i < HEAD) return dim(head, .06 + .94 * (t < 2.8 ? Math.sin(Math.PI * t / 2.8) ** 2 : 0));
+      if (i < HEAD) return dim(c(i), .06 + .94 * (t < 2.8 ? Math.sin(Math.PI * t / 2.8) ** 2 : 0));
       const on = 1.7 + (i - HEAD) * .24, off = 3.1, d = t - on;
-      return dim(tail, .04 + .96 * (d < 0 ? Math.exp(-d * d / .02) : Math.max(0, 1 - d / (off - on)) ** 1.4));
+      return dim(c(i), .04 + .96 * (d < 0 ? Math.exp(-d * d / .02) : Math.max(0, 1 - d / (off - on)) ** 1.4));
     }))],
-  breathe: ['Breathe', (head, tail) => [
-    { ms: 2400, blend: SMOOTH, leds: each(i => dim(i < HEAD ? head : tail, .06)) },
-    { ms: 2400, blend: SMOOTH, leds: each(i => i < HEAD ? head : tail) }]],
-  swim: ['Swim pulse', (head, tail) =>
+  breathe: ['Breathe', c => [
+    { ms: 2400, blend: SMOOTH, leds: each(i => dim(c(i), .06)) },
+    { ms: 2400, blend: SMOOTH, leds: each(c) }]],
+  swim: ['Swim pulse', c =>
     sample(every(100, 2400), 2400, t => each(i => {
       const place = i < HEAD ? AROUND.indexOf(i) : i;
       const d = t - .3 - place * .12;
-      return dim(i < HEAD ? head : tail, .08 + .92 * Math.exp(-d * d / .03));
+      return dim(c(i), .08 + .92 * Math.exp(-d * d / .03));
     }))],
-  ocean: ['Ocean drift', () =>
-    sample(every(750, 12000), 12000, t => each(i => {
-      const a = 2 * Math.PI * t / 12, place = i < HEAD ? AROUND.indexOf(i) : i;
-      return dim(hsl(200 + 45 * Math.sin(a + place * .8), .9, .55), .55 + .45 * (.5 + .5 * Math.sin(2 * a + place * 1.1)));
-    }))],
-  rainbow: ['Rainbow', () =>
-    sample(every(500, 6000), 6000, t => each(i =>
-      hsl(t * 60 + (i < HEAD ? AROUND.indexOf(i) * 45 : (i - HEAD) * 60), 1, .5)))],
-  solid: ['Solid', (head, tail) => [{ ms: 1000, blend: LINEAR, leds: each(i => i < HEAD ? head : tail) }]],
-  warm: ['Warm white', () => [{ ms: 1000, blend: LINEAR, leds: each(() => [255, 150, 60]) }]],
+  drift: ['Drift', (c, cols) =>
+    // The palette rolls around the rim and down the tail, two keyframes per colour.
+    Array.from({ length: Math.max(2, cols.length * 2) }, (_, k) => ({ ms: 1200, blend: SMOOTH, leds: each(i => spread(cols)(i, k / 2)) }))],
+  solid: ['Solid', c => [{ ms: 1000, blend: LINEAR, leds: each(c) }]],
 };
+
+// "Your colours" uses the head and tail colour pickers.
+const PALETTES = {
+  custom: ['Your colours', null],
+  ocean: ['Ocean', [hex(hsl(160, .9, .55)), hex(hsl(200, .9, .55)), hex(hsl(240, .9, .55)), hex(hsl(200, .9, .55))]],
+  rainbow: ['Rainbow', [0, 60, 120, 180, 240, 300].map(h => hex(hsl(h, 1, .5)))],
+  warm: ['Warm white', ['#ff963c']],
+  // White on the LEDs is all three colours at once, so it outshines the others:
+  // these palettes use a dimmer white, and a deeper purple with no green in it.
+  purple: ['Purple + white', ['#6400ff', '#8c8c8c']],
+  green: ['Green + white', ['#00ff3c', '#ffffff']],
+  candy: ['Cyan, pink + white', ['#00a0c0', '#c02870', '#787878']],
+  sunrise: ['Blues, white + gold', ['#0019ff', '#50b4ff', '#ffffff', '#ffc800', '#ff5a00'], 'bounce'],
+};
+// A palette that runs from one end to another, rather than round in a circle,
+// goes there and back. Otherwise its last and first colours blend into each
+// other (orange into dark blue makes pink).
+const loopOf = name => {
+  const [, list, bounce] = PALETTES[name];
+  return bounce ? [...list, ...list.slice(1, -1).reverse()] : list;
+};
+const mix = (a, b, f) => a.map((v, n) => Math.round(v + (b[n] - v) * f));
+const placeOf = i => (i < HEAD ? AROUND.indexOf(i) / HEAD : (i - HEAD) / (COUNT - HEAD));   // 0 to 1
+// Spreads the colours around the rim and down the tail, rolled along by `shift` colours.
+const spread = cols => (i, shift = 0) => {
+  const n = cols.length, at = (shift + placeOf(i) * n) % n, a = Math.floor(at);
+  return mix(cols[a], cols[(a + 1) % n], at - a);
+};
+// Makes keyframes for a pattern in a palette.
+function build(pattern, palette) {
+  const list = PALETTES[palette][1] && loopOf(palette);
+  const head = rgb($('headColor').value), tail = rgb($('tailColor').value);
+  const cols = list ? list.map(rgb) : [head, tail];
+  const c = list ? spread(cols) : i => [...(i < HEAD ? head : tail)];
+  return PRESETS[pattern][1](c, cols);
+}
 
 // ---- State
 let keys = [];                 // the pattern
 let selected = 0;              // keyframe being edited
 let lights = new Set(POS.map((_, i) => i));  // lights being edited
 let playing = true, time = 0;  // playback position, ms
-let preset = null;             // last preset, until a keyframe is edited by hand
+let preset = null;             // last pattern chosen, until a keyframe is edited by hand
+let pattern = 'pulse';         // last pattern chosen, kept after hand edits
+let palette = 'custom';        // last palette chosen
 let edited = false;            // changed since the page opened or was read from the ornament
 const history = [];
 
@@ -459,6 +512,15 @@ function drawPlayhead(k, f) {
   }
 }
 
+// Like the firmware (Leds.cpp): a light that would come out dimmer than
+// MIN_LEVEL (of 255) is raised to it, keeping its colour; only 0 stays off.
+const MIN_LEVEL = 4;
+function shown(c, bright) {
+  const top = Math.max(...c), out = Math.round(top * bright / 255);
+  if (out === 0) return [0, 0, 0];
+  return out < MIN_LEVEL ? c.map(v => v * MIN_LEVEL * 255 / (bright * top)) : c;
+}
+
 let last = performance.now();
 function tick(now) {
   requestAnimationFrame(tick);
@@ -466,7 +528,8 @@ function tick(now) {
   if (playing) time = (time + Math.min(now - last, 1000) * $('speed').value / 100) % total();
   last = now;
   const { k, f, leds } = playing ? frameAt(time) : { k: selected, f: 0, leds: keys[selected].leds };
-  preview.draw(leds, +$('bright').value, now / 1000);
+  const bright = +$('bright').value;
+  preview.draw(leds.map(c => shown(c, bright)), bright, now / 1000);
   drawPlayhead(k, f);
 }
 
@@ -516,6 +579,7 @@ function renderEditor() {
   $('right').disabled = playing || selected === keys.length - 1;
   $('undo').disabled = !history.length;
   document.querySelectorAll('[data-preset]').forEach(b => b.setAttribute('aria-pressed', b.dataset.preset === preset));
+  document.querySelectorAll('[data-palette]').forEach(b => b.setAttribute('aria-pressed', !!preset && b.dataset.palette === palette));
 }
 const render = () => { renderStrip(); renderEditor(); };
 
@@ -525,7 +589,7 @@ let lastEdit = '', lastEditAt = 0;
 function change(kind, fn, keepPreset) {
   const now = Date.now();
   if (kind !== lastEdit || now - lastEditAt > 800) {
-    history.push({ keys: copyKeys(keys), selected, preset });
+    history.push({ keys: copyKeys(keys), selected, preset, palette });
     if (history.length > 100) history.shift();
   }
   lastEdit = kind; lastEditAt = now;
@@ -536,10 +600,10 @@ function change(kind, fn, keepPreset) {
   render();
   syncPattern();
 }
-function usePreset(name) {
+function usePreset(name, colours = palette) {
   change('preset', () => {
-    preset = name;
-    keys = PRESETS[name][1](rgb($('headColor').value), rgb($('tailColor').value));
+    preset = pattern = name; palette = colours;
+    keys = build(name, colours);
     selected = 0; time = 0;
   }, true);
 }
@@ -554,12 +618,38 @@ for (const name in PRESETS) {
   b.addEventListener('click', () => { playing = true; usePreset(name); });
   $('presets').append(b);
 }
-for (const id of ['headColor', 'tailColor']) $(id).addEventListener('input', () => { if (preset) usePreset(preset); });
+// Palette buttons show their colours; "Your colours" follows the colour pickers.
+const customDots = [];
+for (const name in PALETTES) {
+  const [label, cols] = PALETTES[name];
+  const b = document.createElement('button');
+  b.dataset.palette = name;
+  const s = document.createElement('span');
+  s.className = 'swatch';
+  s.setAttribute('aria-hidden', 'true');
+  s.append(...(cols || ['headColor', 'tailColor']).map(c => {
+    const dot = document.createElement('i');
+    if (cols) dot.style.background = c; else customDots.push([dot, c]);
+    return dot;
+  }));
+  b.append(s, label);
+  b.addEventListener('click', () => { playing = true; usePreset(pattern, name); });
+  $('palettes').append(b);
+}
+const showCustomDots = () => customDots.forEach(([dot, id]) => { dot.style.background = $(id).value; });
+showCustomDots();
+// Picking a head or tail colour switches to "Your colours".
+for (const id of ['headColor', 'tailColor']) $(id).addEventListener('input', () => {
+  showCustomDots();
+  if (preset) usePreset(pattern, 'custom');   // keeps keyframes edited by hand
+  else { palette = 'custom'; renderEditor(); }
+});
 $('play').addEventListener('click', () => playing ? pause() : play());
 $('undo').addEventListener('click', () => {
   const was = history.pop();
   if (!was) return;
-  ({ keys, selected, preset } = was);
+  ({ keys, selected, preset, palette } = was);
+  pattern = preset || pattern;
   lastEdit = ''; time = 0; edited = true; patternSent = false;
   render(); syncPattern();
 });
@@ -769,7 +859,7 @@ async function readOrnament() {
     return { ms: +ms, blend: +blend, leds: POS.map((_, i) => rgb('#' + colors.slice(i * 6, i * 6 + 6))) };
   });
   if (!read.length) throw new Error("Couldn't read the ornament's pattern");
-  history.push({ keys: copyKeys(keys), selected, preset });
+  history.push({ keys: copyKeys(keys), selected, preset, palette });
   keys = read; selected = 0; preset = null; playing = true; time = 0; edited = false;
   $('bright').value = info.bright; $('speed').value = info.speed;
   await command('PLAY');
@@ -835,9 +925,184 @@ function armed(button, question) {
   return false;
 }
 
+// ---- Installing firmware with WebUSB, through the chip's built-in DFU bootloader
+// (ST's "DfuSe" flavour of USB DFU: see ST application note AN3156).
+const FW_URL = 'https://raw.githubusercontent.com/wszeto9/JellyfishOrnament/main/firmware/jellyfish-prebuilt.bin';
+const FLASH = 0x08000000;
+const FW_MAX = 0xE800;          // the saved pattern starts at 0x0800E800 (firmware/jellyfish/Flash.h)
+const DFU_REQ = { DNLOAD: 1, UPLOAD: 2, GETSTATUS: 3, CLRSTATUS: 4, ABORT: 6 };
+const IDLE = 2, DNLOAD_SYNC = 3, DNBUSY = 4, ERROR = 10;
+const sleep = ms => new Promise(r => setTimeout(r, ms));
+const le32 = a => [a & 255, (a >>> 8) & 255, (a >>> 16) & 255, a >>> 24];
+const bytesOf = view => new Uint8Array(view.buffer, view.byteOffset, view.byteLength);
+
+class Dfu {
+  constructor(dev) { this.dev = dev; }
+  async open() {
+    const d = this.dev;
+    await d.open();
+    if (!d.configuration) await d.selectConfiguration(1);
+    // The bootloader has one alternate setting per memory; we want the internal flash.
+    const alts = d.configuration.interfaces.flatMap(i => i.alternates.map(a => ({ i: i.interfaceNumber, a })))
+      .filter(({ a }) => a.interfaceClass === 0xFE && a.interfaceSubclass === 1);
+    const pick = alts.find(({ a }) => /internal flash/i.test(a.interfaceName || '')) || alts[0];
+    if (!pick) throw new Error("That device isn't in update mode");
+    this.intf = pick.i;
+    await d.claimInterface(pick.i);
+    await d.selectAlternateInterface(pick.i, pick.a.alternateSetting);
+    // Its name describes the flash, e.g. "@Internal Flash  /0x08000000/64*02Kg": 64 pages of 2 KB.
+    const m = /\*\s*(\d+)\s*([KM]?)/i.exec(pick.a.interfaceName || '');
+    this.page = m ? +m[1] * ({ K: 1024, M: 1048576 }[m[2].toUpperCase()] || 1) : 2048;
+    this.size = await this.transferSize();
+  }
+  // From the DFU functional descriptor in the configuration descriptor.
+  async transferSize() {
+    try {
+      const r = await this.dev.controlTransferIn({ requestType: 'standard', recipient: 'device', request: 6, value: 0x0200, index: 0 }, 1024);
+      const b = bytesOf(r.data);
+      for (let p = 0; p + 1 < b.length && b[p]; p += b[p]) if (b[p + 1] === 0x21 && b[p] >= 7) return b[p + 5] | (b[p + 6] << 8);
+    } catch { /* use the default */ }
+    return 1024;
+  }
+  out(request, value, data = new Uint8Array(0)) {
+    return this.dev.controlTransferOut({ requestType: 'class', recipient: 'interface', request, value, index: this.intf }, data);
+  }
+  async status() {
+    const r = await this.dev.controlTransferIn({ requestType: 'class', recipient: 'interface', request: DFU_REQ.GETSTATUS, value: 0, index: this.intf }, 6);
+    const v = r.data;
+    return { status: v.getUint8(0), wait: v.getUint8(1) | (v.getUint8(2) << 8) | (v.getUint8(3) << 16), state: v.getUint8(4) };
+  }
+  // Waits until the last download is done. Throws if the bootloader reports an error.
+  async settle() {
+    while (true) {
+      const s = await this.status();
+      if (s.status) { await this.out(DFU_REQ.CLRSTATUS, 0); throw new Error(`The ornament refused the update (DFU error ${s.status}). Try again.`); }
+      if (s.state !== DNLOAD_SYNC && s.state !== DNBUSY) return;
+      await sleep(s.wait);
+    }
+  }
+  async idle() {
+    let s = await this.status();
+    if (s.state === ERROR) { await this.out(DFU_REQ.CLRSTATUS, 0); s = await this.status(); }
+    if (s.state !== IDLE) { await this.out(DFU_REQ.ABORT, 0); s = await this.status(); }
+    if (s.state !== IDLE) throw new Error("The ornament's bootloader isn't ready. Unplug it and try again.");
+  }
+  async special(bytes) { await this.out(DFU_REQ.DNLOAD, 0, new Uint8Array(bytes)); await this.settle(); }
+  erase(address) { return this.special([0x41, ...le32(address)]); }
+  setAddress(address) { return this.special([0x21, ...le32(address)]); }
+  // Block n goes to address + (n - 2) * transfer size.
+  async write(data, progress) {
+    await this.setAddress(FLASH);
+    for (let n = 0, at = 0; at < data.length; n++, at += this.size) {
+      await this.out(DFU_REQ.DNLOAD, 2 + n, data.subarray(at, at + this.size));
+      await this.settle();
+      progress(Math.min(data.length, at + this.size));
+    }
+  }
+  async read(length, progress) {
+    await this.setAddress(FLASH);
+    await this.out(DFU_REQ.ABORT, 0);             // reading starts from idle
+    const got = new Uint8Array(length);
+    for (let n = 0, at = 0; at < length; n++, at += this.size) {
+      // Always ask for whole blocks, so every block lands where expected.
+      const r = await this.dev.controlTransferIn({ requestType: 'class', recipient: 'interface', request: DFU_REQ.UPLOAD, value: 2 + n, index: this.intf }, this.size);
+      got.set(bytesOf(r.data).subarray(0, length - at), at);
+      progress(Math.min(length, at + this.size));
+    }
+    await this.out(DFU_REQ.ABORT, 0);
+    return got;
+  }
+  // Starts the new program. The device disconnects, so errors here are expected.
+  async leave() {
+    await this.setAddress(FLASH);
+    await this.out(DFU_REQ.DNLOAD, 2);
+    try { await this.status(); } catch {}
+    try { await this.dev.close(); } catch {}
+  }
+}
+
+// Gets the chosen firmware and checks it looks like a program for this chip.
+async function firmwareBytes() {
+  let data, name;
+  if ($('fwSource').value === 'file') {
+    const f = $('fwFile').files[0];
+    data = new Uint8Array(await f.arrayBuffer()); name = f.name;
+  } else {
+    let r;
+    try { r = await fetch(FW_URL, { cache: 'no-store' }); } catch { r = null; }
+    if (!r || !r.ok) throw new Error("Couldn't download the firmware. Are you online?");
+    data = new Uint8Array(await r.arrayBuffer()); name = 'the latest firmware';
+  }
+  const v = new DataView(data.buffer);
+  // A program starts with its stack pointer (in RAM, 0x20...) and its start address (in flash, 0x08..., odd).
+  const ok = data.length >= 8 && v.getUint32(0, true) >>> 24 === 0x20 && v.getUint32(4, true) >>> 24 === 0x08 && v.getUint32(4, true) & 1;
+  if (!ok) throw new Error(`${name} doesn't look like ornament firmware`);
+  if (data.length > FW_MAX) throw new Error(`${name} is too big: it would overwrite the saved pattern`);
+  const padded = new Uint8Array(Math.ceil(data.length / 8) * 8).fill(0xff);   // flash is written 8 bytes at a time
+  padded.set(data);
+  return { data: padded, name };
+}
+
+function showFirmwareChoice() {
+  const file = $('fwSource').value === 'file', f = $('fwFile').files[0];
+  $('fwPick').hidden = !file;
+  $('fwName').textContent = file ? (f ? f.name : 'No file chosen') : '';
+}
+$('fwSource').addEventListener('change', () => { showFirmwareChoice(); if ($('fwSource').value === 'file' && !$('fwFile').files[0]) $('fwFile').click(); });
+$('fwPick').addEventListener('click', () => $('fwFile').click());
+$('fwFile').addEventListener('change', showFirmwareChoice);
+
+let flashing = false;
+$('flash').addEventListener('click', async () => {
+  if (flashing) return;
+  if ($('fwSource').value === 'file' && !$('fwFile').files[0]) return say('Choose a .bin file first', true);
+  if (link) {                                    // running the jellyfish code: switch to update mode first
+    if (!armed($('flash'), 'Lights go off. Continue?')) return;
+    try { await enqueue(() => command('DFU')); } catch (e) { return trouble(e); }
+    return disconnect('In update mode. Press Install firmware again and pick "DFU in FS Mode".');
+  }
+  let dev;
+  try { dev = await navigator.usb.requestDevice({ filters: [{ vendorId: 0x0483, productId: 0xdf11 }] }); }
+  catch { return; }                              // closed the chooser
+  flashing = true;
+  $('flash').disabled = true;
+  const bar = $('fwProgress');
+  bar.value = 0; bar.hidden = false;
+  const dfu = new Dfu(dev);
+  try {
+    say('Getting the firmware…');
+    const { data, name } = await firmwareBytes();
+    await dfu.open();
+    await dfu.idle();
+    const pages = Math.ceil(data.length / dfu.page);   // only the pages the program needs
+    say('Erasing…');
+    for (let p = 0; p < pages; p++) { await dfu.erase(FLASH + p * dfu.page); bar.value = .2 * (p + 1) / pages; }
+    say('Writing…');
+    await dfu.write(data, n => { bar.value = .2 + .5 * n / data.length; });
+    say('Checking…');
+    const back = await dfu.read(data.length, n => { bar.value = .7 + .3 * n / data.length; });
+    if (back.some((b, i) => b !== data[i])) throw new Error('The check after writing failed. The ornament is still in update mode: try again.');
+    await dfu.leave();
+    say(`Installed ${name}. Press Connect once the lights come on.`);
+  } catch (e) {
+    try { await dev.close(); } catch {}
+    say(/access denied|unable to claim|failed to open|security/i.test(e.message)
+      ? "The browser couldn't open the ornament in update mode. On Windows it needs the WinUSB driver: see the note under Install firmware."
+      : e.message, true);
+  } finally {
+    flashing = false;
+    $('flash').disabled = false;
+    bar.hidden = true;
+  }
+});
+
 // ---- Start
+if (!('usb' in navigator)) {
+  $('flash').disabled = true;
+  $('fwHelp').textContent = 'Installing firmware needs Chrome or Edge on a computer.';
+}
 preset = 'pulse';
-keys = PRESETS.pulse[1](rgb($('headColor').value), rgb($('tailColor').value));
+keys = build('pulse', 'custom');
 render();
 requestAnimationFrame(tick);
 if (!('serial' in navigator)) {
