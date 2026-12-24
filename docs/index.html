@@ -397,13 +397,13 @@ const PRESETS = {
   breathe: ['Breathe', c => [
     { ms: 2400, blend: SMOOTH, leds: each(i => dim(c(i), .06)) },
     { ms: 2400, blend: SMOOTH, leds: each(c) }]],
-  swim: ['Swim pulse', c =>
+  swim: ['Swim pulse', (c, cols, down) =>
     // A pulse runs from the top of the head to the tip of the tail, reaching
     // each light by its height, so lights level with each other flash together.
+    // A palette runs top to bottom too: its first colour on top, its last at the tip.
     sample(every(100, 2400), 2400, t => each(i => {
-      const ys = POS.map(p => p[1]), top = Math.min(...ys), bottom = Math.max(...ys);
-      const d = t - .3 - 1.44 * (POS[i][1] - top) / (bottom - top);
-      return dim(c(i), .08 + .92 * Math.exp(-d * d / .03));
+      const d = t - .3 - 1.44 * heightOf(i);
+      return dim(down(i), .08 + .92 * Math.exp(-d * d / .03));
     }))],
   drift: ['Drift', (c, cols) =>
     // The palette rolls around the rim and down the tail, two keyframes per colour.
@@ -438,13 +438,24 @@ const spread = cols => (i, shift = 0) => {
   const n = cols.length, at = (shift + placeOf(i) * n) % n, a = Math.floor(at);
   return mix(cols[a], cols[(a + 1) % n], at - a);
 };
+// 0 at the top of the jellyfish, 1 at the tip of the tail.
+const heightOf = i => {
+  const ys = POS.map(p => p[1]), top = Math.min(...ys), bottom = Math.max(...ys);
+  return (POS[i][1] - top) / (bottom - top);
+};
+// Blends the colours from top to bottom, once, without going back round.
+const downward = cols => i => {
+  const at = heightOf(i) * (cols.length - 1), a = Math.floor(at);
+  return mix(cols[a], cols[Math.min(a + 1, cols.length - 1)], at - a);
+};
 // Makes keyframes for a pattern in a palette.
 function build(pattern, palette) {
   const list = PALETTES[palette][1] && loopOf(palette);
   const head = rgb($('headColor').value), tail = rgb($('tailColor').value);
   const cols = list ? list.map(rgb) : [head, tail];
   const c = list ? spread(cols) : i => [...(i < HEAD ? head : tail)];
-  return PRESETS[pattern][1](c, cols);
+  const down = list ? downward(PALETTES[palette][1].map(rgb)) : c;
+  return PRESETS[pattern][1](c, cols, down);
 }
 
 // ---- State
