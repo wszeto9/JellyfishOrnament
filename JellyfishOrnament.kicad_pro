@@ -546,7 +546,7 @@
       "svg": "",
       "vrml": ""
     },
-    "page_layout_descr_file": "${KICAD_USER_TEMPLATE_DIR}/CRABI_Worksheet_Letter.kicad_wks"
+    "page_layout_descr_file": ""
   },
   "schematic": {
     "annotate_start_num": 0,
@@ -667,10 +667,9 @@
   ],
   "text_variables": {
     "AUTHOR": "Winnie Szeto",
-    "PCB_PART_NUMBER": "XXX-001",
     "PCB_VERSION": "A",
     "PROJECT_REVISION": "A01",
-    "PROJECT_TITLE": "WS Template Project",
+    "PROJECT_TITLE": "JellyfishOrnament",
     "REVIEWER": "Winnie Szeto"
   }
 }
